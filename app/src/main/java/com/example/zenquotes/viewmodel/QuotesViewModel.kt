@@ -43,8 +43,9 @@ class QuotesViewModel @Inject constructor(
                 _isLoading.value = false
             }
         }
+    }
 
-        suspend fun saveQuote(quote: Quotes) {
+        fun saveQuote(quote: Quotes) {
             _currentQuote.value?.let { quote ->
                 viewModelScope.launch {
                     repository.insertQuote(quote)
@@ -54,10 +55,9 @@ class QuotesViewModel @Inject constructor(
 
         }
 
-        suspend fun deleteQuote(quote: Quotes) {
+        fun deleteQuote(quote: Quotes) {
             viewModelScope.launch {
                 repository.deleteQuote(quote)
             }
         }
     }
-}
