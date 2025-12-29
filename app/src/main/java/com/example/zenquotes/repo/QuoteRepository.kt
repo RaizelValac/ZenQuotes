@@ -21,7 +21,7 @@ data class QuoteRepository @Inject constructor(
         }
     }
 
-    suspend fun getAllQuotes(): Flow<List<Quotes>> {
+    fun getAllQuotes(): Flow<List<Quotes>> {
         return dao.getAllQuotes()
     }
 
